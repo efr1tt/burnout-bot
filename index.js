@@ -1,5 +1,6 @@
 require("dotenv").config()
 const { Telegraf, Markup } = require("telegraf")
+const http = require("http")
 
 // 10 вопросов (Maslach-подобные блоки)
 const QUESTIONS = [
@@ -185,3 +186,12 @@ console.log("Bot is running...")
 
 process.once("SIGINT", () => bot.stop("SIGINT"))
 process.once("SIGTERM", () => bot.stop("SIGTERM"))
+
+http
+  .createServer((req, res) => {
+    res.writeHead(200, { "Content-Type": "text/plain" })
+    res.end("OK")
+  })
+  .listen(process.env.PORT || 3000, () => {
+    console.log("Healthcheck listening on", process.env.PORT || 3000)
+  })
