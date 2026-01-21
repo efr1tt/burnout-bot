@@ -6,3 +6,5 @@ Telegram-бот для прохождения мини-теста на проф�
 ```bash
 npm install
 BOT_TOKEN=your_token npm start
+
+https://t.me/BurnoutDF_bot
